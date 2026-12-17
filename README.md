@@ -9,6 +9,12 @@ its own tiny program, self-assemble into whatever you type. Ask for
 "a dining table for 10 people", then "turn into a pickup truck", then
 "race car", and watch the same atoms let go, fly and re-bond into the new shape.
 
+## Whitepaper
+
+The ideas behind this simulation are written up in
+[Prompt-Driven Programmable Matter](docs/Prompt-Driven-Programmable-Matter.pdf),
+an architecture for matter that assembles itself from natural-language intent.
+
 ## Run it
 
 You need Node.js 18 or newer. There is nothing to install.
