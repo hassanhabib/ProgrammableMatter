@@ -1,0 +1,158 @@
+/* Colors and type follow hassanhabib.com (dark theme), in every viewer theme. */
+:root {
+  color-scheme: dark;
+  --stage: #0c0e12;
+  --panel: #12151b;
+  --panel-2: #171b22;
+  --line: #242936;
+  --ink: #e8edea;
+  --muted: #9aa0a8;
+  --accent: #46c284;
+  --accent-bright: #63d89c;
+  --accent-ink: #07130c;
+  --atom: #a7b6c8;
+  --docked: #b07a45;
+  --font-title: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr) 300px;
+  background: var(--stage);
+  color: var(--ink);
+  font: 16px/1.5 var(--font-body);
+  overflow: hidden;
+}
+
+h1, h2 { font-family: var(--font-title); margin: 0; }
+h1 { font-size: 38px; line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; }
+h1 em { font-style: normal; color: var(--accent); }
+h2 { font: 400 12px/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px; }
+
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Stage ------------------------------------------------------------- */
+
+#stage { position: relative; overflow: hidden; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+#command {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 24px 20px; overflow-y: auto;
+  background: var(--panel); border-right: 1px solid var(--line);
+}
+header p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+
+.bar {
+  display: flex; flex-direction: column; gap: 6px; padding: 6px;
+  background: var(--stage);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.bar input {
+  min-height: 48px; padding: 0 10px;
+  font-size: 16px; background: transparent; border: 0;
+}
+.bar input:focus-visible { outline: none; }
+.bar:focus-within { border-color: var(--accent); }
+.bar button {
+  min-height: 48px; padding: 0 16px; border: 0; border-radius: 4px;
+  background: var(--accent); color: var(--accent-ink); cursor: pointer;
+  font: 500 14px var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em;
+}
+
+#status { margin: 8px 4px 14px; font: 13px/1.5 var(--font-mono); color: var(--muted); min-height: 1.5em; }
+#status[data-tone='error'] { color: #ffb4a3; }
+#status[data-tone='busy'] { color: var(--accent-bright); }
+.bar button:hover { background: var(--accent-bright); }
+.bar button:disabled { opacity: 0.6; cursor: progress; }
+.mode { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.mode strong { color: var(--ink); font-weight: 600; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets::before { content: 'Try'; width: 100%; font-size: 13px; color: var(--muted); }
+.presets button {
+  min-height: 44px; padding: 0 14px; border-radius: 4px; cursor: pointer;
+  background: var(--stage); border: 1px solid var(--line); font-size: 14px; text-align: start;
+}
+.presets button:hover { border-color: var(--accent); }
+
+/* Panel ------------------------------------------------------------- */
+
+#panel {
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 8px 20px 24px;
+}
+#panel section { padding: 16px 0; border-bottom: 1px solid var(--line); }
+#panel section:last-child { border-bottom: 0; }
+
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
+.stats div:first-child { grid-column: 1 / -1; }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd { margin: 0; font: 600 22px/1.2 var(--font-title); font-variant-numeric: tabular-nums; }
+.stats div:nth-child(2) dd { color: var(--accent); }
+
+.meter { height: 8px; margin-top: 14px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+
+.rules { margin: 0; padding-left: 20px; font-size: 15px; }
+.rules li { margin-bottom: 6px; }
+.rules strong { color: var(--accent-bright); font-weight: 600; }
+
+.legend { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 6px 0 0; vertical-align: -1px; }
+.dot + .dot, .legend .dot:not(:first-child) { margin-left: 10px; }
+.dot.idle { background: var(--atom); }
+.dot.seeking { background: var(--accent-bright); }
+.dot.docked { background: var(--docked); }
+
+.controls { display: grid; gap: 10px; }
+.controls h2 { margin-bottom: 0; }
+.controls label { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 15px; }
+.controls input[type='checkbox'] { width: 20px; height: 20px; accent-color: var(--accent); }
+.controls select {
+  margin-left: auto; min-height: 40px; padding: 0 10px;
+  background: var(--stage); border: 1px solid var(--line); border-radius: 4px; font-size: 16px;
+}
+#scatter {
+  min-height: 44px; border-radius: 4px; cursor: pointer;
+  background: transparent; border: 1px solid var(--line);
+}
+#scatter:hover { border-color: var(--accent); }
+
+.log { list-style: none; margin: 0; padding: 0; font: 13px/1.5 var(--font-mono); color: var(--muted); }
+.log li { padding: 4px 0; }
+.log li:first-child { color: var(--ink); }
+.log span { color: var(--atom); font-variant-numeric: tabular-nums; margin-right: 4px; }
+
+/* Medium screens: drop the stats panel below; narrow: stack everything. */
+@media (max-width: 1100px) {
+  body { grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: 100% auto; overflow: auto; }
+  #panel { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  body { display: block; }
+  #command { border-right: 0; padding: 16px; }
+  #stage { height: 70svh; min-height: 420px; }
+  .presets { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .presets::before { display: none; }
+  .presets button { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter span { transition: none; }
+}

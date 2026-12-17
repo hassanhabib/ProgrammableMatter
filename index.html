@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programmable matter</title>
+  <meta name="description" content="Type a command and watch simulated programmable atoms self-assemble into that shape.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@400&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <aside id="command">
+    <header>
+      <h1>Programmable <em>matter</em></h1>
+      <p>Tell the atoms what to become. Each one runs the same small program, finds a free slot next to a neighbor and bonds into place.</p>
+    </header>
+
+    <form id="prompt-form" autocomplete="off">
+      <label for="prompt" class="sr-only">Command</label>
+      <div class="bar">
+        <input id="prompt" name="prompt" type="text" placeholder="Make a dining table for 10 people" spellcheck="false">
+        <button type="submit">Build</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Waking up 1,400 atoms</p>
+      <div id="presets" class="presets" aria-label="Example commands">
+        <button type="button">Dining table for 10 people</button>
+        <button type="button">Turn into a pickup truck</button>
+        <button type="button">Now a station wagon</button>
+        <button type="button">Race car</button>
+        <button type="button">3-seat sofa</button>
+        <button type="button">Bed</button>
+        <button type="button">Bookshelf</button>
+      </div>
+    </form>
+  </aside>
+
+  <main id="stage"></main>
+
+  <aside id="panel">
+    <section>
+      <h2>Swarm</h2>
+      <dl class="stats">
+        <div><dt>Atoms</dt><dd id="stat-atoms">1,400</dd></div>
+        <div><dt>Docked</dt><dd id="stat-docked">0 / 0</dd></div>
+        <div><dt>In flight</dt><dd id="stat-seeking">0</dd></div>
+        <div><dt>Bonds</dt><dd id="stat-bonds">0</dd></div>
+        <div><dt>Spare</dt><dd id="stat-spare">0</dd></div>
+      </dl>
+      <p class="mode">Commands understood by <strong id="mode">checking…</strong></p>
+      <div class="meter" role="progressbar" aria-label="Assembly progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>The program in every atom</h2>
+      <ol class="rules">
+        <li><strong>Listen.</strong> Float in the cloud and wait for a beacon from a docked atom.</li>
+        <li><strong>Claim.</strong> If you are the nearest free atom, commit to that empty slot.</li>
+        <li><strong>Dock.</strong> Fly in, lock into the lattice, bond with every docked neighbor.</li>
+        <li><strong>Relay.</strong> Start beaconing for the empty slots around you.</li>
+      </ol>
+      <p class="legend"><i class="dot idle"></i>Free <i class="dot seeking"></i>In flight <i class="dot docked"></i>Docked, takes the color of its part</p>
+    </section>
+
+    <section class="controls">
+      <h2>Controls</h2>
+      <label for="speed">Speed
+        <select id="speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+      </label>
+      <label for="rotate"><input id="rotate" type="checkbox" checked> Orbit camera</label>
+      <label for="bonds"><input id="bonds" type="checkbox" checked> Show bonds</label>
+      <button id="scatter" type="button">Release all bonds</button>
+    </section>
+
+    <section>
+      <h2>Event log</h2>
+      <ol id="log" class="log" reversed></ol>
+    </section>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

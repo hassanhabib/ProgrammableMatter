@@ -1,0 +1,13 @@
+{
+  "name": "programmable-matter",
+  "version": "1.1.0",
+  "description": "Simulated programmable atoms that self-assemble into shapes from typed commands.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
