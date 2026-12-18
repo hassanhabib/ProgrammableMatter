@@ -12,8 +12,10 @@ its own tiny program, self-assemble into whatever you type. Ask for
 ## Whitepaper
 
 The ideas behind this simulation are written up in
-[Prompt-Driven Programmable Matter](docs/Prompt-Driven-Programmable-Matter.pdf),
+[Prompt-Driven Programmable Matter](https://www.hassanhabib.com/whitepapers/prompt-driven-programmable-matter.pdf),
 an architecture for matter that assembles itself from natural-language intent.
+A copy is also kept in this repository at
+[docs/Prompt-Driven-Programmable-Matter.pdf](docs/Prompt-Driven-Programmable-Matter.pdf).
 
 ## Run it
 
